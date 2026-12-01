@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="gu"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ethnic Elegance – Cotton Kurta Sets</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Mulish:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F0F3;--surface:#fff;--ink:#2E1B21;--muted:#6E5A62;--accent:#8E4F86;--accent-ink:#fff;--line:#E2D6DC;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1C1216;--surface:#291A20;--ink:#F3E9EE;--muted:#B9A5AE;--accent:#C98BC0;--accent-ink:#1C1216;--line:#3D2A32;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1C1216;--surface:#291A20;--ink:#F3E9EE;--muted:#B9A5AE;--accent:#C98BC0;--accent-ink:#1C1216;--line:#3D2A32;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Mulish,system-ui,sans-serif}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.1;margin:0}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line)}
+.logo{font:600 24px "Cormorant Garamond",Georgia,serif}
+button{font:inherit;cursor:pointer}
+.cartbtn{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 14px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;max-width:1040px;margin:0 auto;padding:40px 20px}
+.hero h1{font-size:clamp(40px,7vw,68px)}
+.hero p{color:var(--muted);max-width:42ch;margin:16px 0 24px}
+.cta{display:inline-block;background:var(--accent);color:var(--accent-ink);border:0;border-radius:6px;padding:12px 24px;font-weight:600;text-decoration:none}
+.hero img{width:100%;max-width:100%;border-radius:200px 200px 8px 8px;display:block}
+.facts{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center;padding:14px 20px;background:var(--accent);color:var(--accent-ink);font-weight:600}
+section{max-width:1040px;margin:0 auto;padding:48px 20px}
+section>h2{font-size:36px;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card img{width:100%;display:block;aspect-ratio:4/5;object-fit:cover;object-position:top}
+.body{padding:18px}
+.body h3{font-size:26px}
+.body p{color:var(--muted);margin:6px 0 12px}
+.price{font-weight:600;font-size:20px;margin-bottom:12px}
+.sizes{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.sizes button{min-width:46px;padding:6px 10px;border:1px solid var(--line);background:none;color:var(--ink);border-radius:6px}
+.sizes button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.card .cta{width:100%}
+.contact{text-align:center}
+.contact p{color:var(--muted)}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(380px,100%);background:var(--surface);border-left:1px solid var(--line);padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(100%);transition:transform .25s;overflow:auto;z-index:20}
+#drawer.open{transform:none}
+.row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row button{background:none;border:0;color:var(--accent);padding:0}
+.total{display:flex;justify-content:space-between;font-weight:600;margin:16px 0}
+.close{float:right;background:none;border:0;color:var(--ink);font-size:24px}
+@media(max-width:700px){.hero{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#drawer{transition:none}}
+</style></head><body>
+<header><span class="logo">Ethnic Elegance</span><button class="cartbtn" id="open">Cart (<span id="count">0</span>)</button></header>
+
+<div class="hero"><div>
+<h1>Cotton sets, made for every day</h1>
+<p>Embroidered and hand-block style kurta sets in soft, breathable 100% cotton. Sizes M to XXL.</p>
+<a class="cta" href="#shop">Shop sets</a></div>
+<img src="embroidered-3pc-set.jpg" alt="Wine-coloured embroidered kurta set with tie-dye dupatta"></div>
+<div class="facts"><span>100% cotton</span><span>Sizes M to XXL</span><span>Order on WhatsApp</span></div>
+
+<section id="shop"><h2>Our sets</h2><div class="grid" id="grid"></div></section>
+<section class="contact"><h2>Order or ask a question</h2><p>Message us on WhatsApp with the set and size you want.</p>
+<a class="cta" id="wa0" href="#">Chat on WhatsApp</a></section>
+
+<aside id="drawer" aria-label="Cart"><button class="close" id="close" aria-label="Close cart">×</button><h2>Your cart</h2><div id="items"></div><div class="total"><span>Total</span><span id="total">₹0</span></div><a class="cta" id="wa" href="#" style="width:100%;text-align:center">Order on WhatsApp</a></aside>
+
+<script>
+var PHONE="919999999999"; // apno WhatsApp number (country code sathe) ahiya nakho
+var P=[
+{id:1,name:"Embroidered 3-Piece Set",desc:"Kurta, elastic-waist pant and tie-dye cotton dupatta. Wine colour.",price:1499,img:"embroidered-3pc-set.jpg"},
+{id:2,name:"Ajrakh Print 2-Piece Set",desc:"Kurta with diamond patch and Ajrakh borders, plus straight pant. Orchid colour.",price:1199,img:"ajrakh-2pc-set.jpg"},
+{id:3,name:"Embroidery Co-ord Set",desc:"V-neck kurta with double front pockets and straight pant. Rust colour.",price:1299,img:"embroidery-coord-set.jpg"}];
+var sel={},cart=[];
+var fmt=function(n){return "₹"+n.toLocaleString("en-IN")};
+var g=document.getElementById("grid");
+P.forEach(function(p){
+ var c=document.createElement("div");c.className="card";
+ c.innerHTML='<img src="'+p.img+'" alt="'+p.name+'"><div class="body"><h3>'+p.name+'</h3><p>'+p.desc+'</p><div class="price">'+fmt(p.price)+'</div><div class="sizes">'+["M","L","XL","XXL"].map(function(s){return '<button aria-pressed="false" data-s="'+s+'">'+s+'</button>'}).join("")+'</div><button class="cta">Add to cart</button></div>';
+ c.querySelectorAll(".sizes button").forEach(function(b){b.onclick=function(){sel[p.id]=b.dataset.s;c.querySelectorAll(".sizes button").forEach(function(x){x.setAttribute("aria-pressed",x===b)})}});
+ c.querySelector(".cta").onclick=function(e){if(!sel[p.id]){e.target.textContent="Pick a size first";setTimeout(function(){e.target.textContent="Add to cart"},1400);return}
+  cart.push({p:p,s:sel[p.id]});render();document.getElementById("drawer").classList.add("open")};
+ g.appendChild(c)});
+function render(){
+ var t=0;document.getElementById("count").textContent=cart.length;
+ document.getElementById("items").innerHTML=cart.length?cart.map(function(i,k){t+=i.p.price;return '<div class="row"><span>'+i.p.name+' ('+i.s+')</span><span>'+fmt(i.p.price)+' <button data-k="'+k+'">Remove</button></span></div>'}).join(""):"<p>Your cart is empty.</p>";
+ document.querySelectorAll("#items button").forEach(function(b){b.onclick=function(){cart.splice(+b.dataset.k,1);render()}});
+ document.getElementById("total").textContent=fmt(t);
+ var m="Hello! I want to order:\n"+cart.map(function(i){return "- "+i.p.name+" (Size "+i.s+") "+fmt(i.p.price)}).join("\n")+"\nTotal: "+fmt(t);
+ document.getElementById("wa").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(m)}
+document.getElementById("wa0").href="https://wa.me/"+PHONE;
+document.getElementById("open").onclick=function(){document.getElementById("drawer").classList.add("open")};
+document.getElementById("close").onclick=function(){document.getElementById("drawer").classList.remove("open")};
+render();
+</script></body></html>
